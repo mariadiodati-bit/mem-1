@@ -29,6 +29,11 @@ body {
     padding: 40px 32px;
     width: 320px;
     flex-shrink: 0;
+    transition: background-color 0.2s ease;
+}
+
+.card:hover {
+    background-color: #e6e3dc;
 }
 
 .card-title {
