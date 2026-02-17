@@ -14,6 +14,272 @@ body {
     padding: 20px;
 }
 
+.game-page {
+    width: min(960px, 100%);
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    font-family: 'Courier New', Courier, monospace;
+    color: #1b1b1b;
+}
+
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.game-title {
+    font-size: 28px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 6px;
+}
+
+.game-subtitle {
+    font-size: 14px;
+    color: #3d3d3d;
+}
+
+.game-hud {
+    display: flex;
+    gap: 16px;
+    background: #1b1b1b;
+    color: #f7f4ec;
+    padding: 12px 16px;
+    border-radius: 8px;
+    border: 3px solid #333;
+    box-shadow: 0 6px 0 #222;
+}
+
+.hud-item {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    min-width: 80px;
+    font-size: 14px;
+}
+
+.hud-label {
+    font-size: 11px;
+    color: #c9c9c9;
+    margin-bottom: 4px;
+}
+
+.game-area {
+    position: relative;
+    width: 100%;
+    height: 420px;
+    border: 4px solid #1b1b1b;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #7fd1ff;
+    box-shadow: 0 10px 0 #1b1b1b;
+}
+
+.game-area::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+    background-size: 24px 24px;
+    pointer-events: none;
+}
+
+.game-area.level-1 {
+    background-color: #8fd3ff;
+    background-image: url("assets/level%201%20bg%20hills.png");
+    background-size: cover;
+    background-position: center;
+}
+.game-area.level-2 {
+    background-color: #9cffc4;
+    background-image: url("assets/level%202%20bg%20cottage.png");
+    background-size: cover;
+    background-position: center;
+}
+.game-area.level-3 {
+    background-color: #ffe28a;
+    background-image: url("assets/level%203%20bg%20fireplace.png");
+    background-size: cover;
+    background-position: center;
+}
+.game-area.level-4 {
+    background-color: #f8b5ff;
+    background-image: url("assets/level%204%20bg%20lake.png");
+    background-size: cover;
+    background-position: center;
+}
+.game-area.level-5 {
+    background-color: #ffb7a2;
+    background-image: url("assets/level%205%20bg%20meadow.png");
+    background-size: cover;
+    background-position: center;
+}
+.game-area.level-6 {
+    background-color: #b3b6ff;
+    background-image: url("assets/level%206%20bg%20town.png");
+    background-size: cover;
+    background-position: center;
+}
+.game-area.level-7 {
+    background-color: #b9ffd9;
+    background-image: url("assets/level%207%20bg%20store%20interior.png");
+    background-size: cover;
+    background-position: center;
+}
+.game-area.level-8 {
+    background-color: #ffd2f0;
+    background-image: url("assets/level%208%20bg%20bridge.png");
+    background-size: cover;
+    background-position: center;
+}
+.game-area.level-9 {
+    background-color: #ffe0b3;
+    background-image: url("assets/level%209%20bg%20castle.png");
+    background-size: cover;
+    background-position: center;
+}
+.game-area.level-10 {
+    background-color: #d3ffd9;
+    background-image: url("assets/level%2010%20bg%20throne%20room.png");
+    background-size: cover;
+    background-position: center;
+}
+
+.goat {
+    position: absolute;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    box-shadow: 0 6px 0 #1b1b1b;
+}
+
+.goat .goat-img {
+    display: block;
+    height: 72px;
+    width: auto;
+    max-width: 120px;
+    object-fit: contain;
+}
+
+.game-item {
+    position: absolute;
+    top: -40px;
+    padding: 4px;
+    border-radius: 6px;
+    border: 2px solid #1b1b1b;
+    box-shadow: 0 4px 0 #1b1b1b;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.game-item img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    display: block;
+}
+
+.game-item.good {
+    background: #d6ffdb;
+}
+
+.game-item.bad {
+    background: #ffd5d5;
+}
+
+.game-message {
+    position: absolute;
+    top: 18px;
+    left: 18px;
+    background: rgba(27, 27, 27, 0.85);
+    color: #fff;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+.game-instructions {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 8px 16px;
+    background: #fff;
+    border: 2px solid #1b1b1b;
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 12px;
+}
+
+.instructions-title {
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #1b1b1b;
+}
+
+.instructions-values {
+    color: #3d3d3d;
+}
+
+.game-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(12, 12, 12, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 100;
+}
+
+.game-modal.is-hidden {
+    display: none;
+}
+
+.modal-card {
+    background: #fffaf0;
+    border: 4px solid #1b1b1b;
+    border-radius: 12px;
+    padding: 24px;
+    max-width: 360px;
+    text-align: center;
+    box-shadow: 0 10px 0 #1b1b1b;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+.modal-title {
+    font-size: 20px;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+}
+
+.modal-body {
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+.modal-button {
+    background: #1b1b1b;
+    color: #f7f4ec;
+    border: 2px solid #1b1b1b;
+    border-radius: 8px;
+    padding: 10px 18px;
+    text-transform: uppercase;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.modal-button:hover {
+    background: #333;
+}
+
 .cards-container {
     display: flex;
     flex-direction: row;

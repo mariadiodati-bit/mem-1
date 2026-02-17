@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Game Test</title>
+        <link rel="stylesheet" href="styles.css" />
+    </head>
+    <body>
+        <main class="game-page">
+            <header class="game-header">
+                <div>
+                    <h1 class="game-title">Goat Catch</h1>
+                    <p class="game-subtitle">
+                        Move your mouse to guide the goat. Catch good items and
+                        avoid bad ones.
+                    </p>
+                </div>
+                <div class="game-hud" aria-live="polite">
+                    <div class="hud-item">
+                        <span class="hud-label">Level</span>
+                        <span id="level-value">1</span>
+                    </div>
+                    <div class="hud-item">
+                        <span class="hud-label">Points</span>
+                        <span id="points-value">0</span>
+                    </div>
+                    <div class="hud-item">
+                        <span class="hud-label">Lives</span>
+                        <span id="lives-value">4</span>
+                    </div>
+                </div>
+            </header>
+            <div class="game-area level-1" id="game-area" role="application">
+                <div class="goat" id="goat" aria-hidden="true">
+                    <img src="assets/goat.png" alt="Goat" class="goat-img" />
+                </div>
+                <div class="game-message" id="game-message">
+                    Move your mouse to start.
+                </div>
+            </div>
+            <section class="game-instructions">
+                <p class="instructions-title">Good items:</p>
+                <p class="instructions-values">APPLE, WHEAT, BERRY</p>
+                <p class="instructions-title">Bad items:</p>
+                <p class="instructions-values">SHOE, SOCK, HAMMER</p>
+            </section>
+        </main>
+        <div class="game-modal is-hidden" id="game-modal" role="dialog">
+            <div class="modal-card">
+                <h2 class="modal-title" id="modal-title">Level Complete</h2>
+                <p class="modal-body" id="modal-body">
+                    Get ready for the next level.
+                </p>
+                <button class="modal-button" id="modal-button" type="button">
+                    Continue
+                </button>
+            </div>
+        </div>
+        <script src="game.js"></script>
+    </body>
+</html>
+
