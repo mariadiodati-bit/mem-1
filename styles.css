@@ -280,6 +280,69 @@ body {
     background: #333;
 }
 
+.pricing-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: min(960px, 100%);
+    margin: 0 auto;
+}
+
+.pricing-toggle-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px 16px;
+    margin-bottom: 24px;
+    width: 100%;
+}
+
+.pricing-toggle-label {
+    font-size: 16px;
+    font-weight: 500;
+    color: #333;
+}
+
+.pricing-toggle {
+    display: inline-flex;
+    background-color: #e6e5e0;
+    border-radius: 999px;
+    padding: 4px;
+    gap: 0;
+}
+
+.pricing-toggle-option {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 500;
+    color: #666;
+    background: transparent;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.pricing-toggle-option:hover {
+    color: #333;
+}
+
+.pricing-toggle-option.is-active {
+    background-color: #fff;
+    color: #333;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.pricing-toggle-hint {
+    width: 100%;
+    text-align: center;
+    font-size: 14px;
+    color: #666;
+    margin: 0;
+    min-height: 1.5em;
+}
+
 .cards-container {
     display: flex;
     flex-direction: row;
@@ -313,6 +376,14 @@ body {
     font-size: 20px;
     color: #666;
     margin-bottom: 24px;
+}
+
+.card-price-note {
+    font-size: 14px;
+    color: #999;
+    margin-top: -18px;
+    margin-bottom: 24px;
+    min-height: 1.4em;
 }
 
 .card-content {
