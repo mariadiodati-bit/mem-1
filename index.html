@@ -7,7 +7,16 @@
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <div class="cards-container">
+    <div class="pricing-section">
+        <div class="pricing-toggle-wrap">
+            <span class="pricing-toggle-label">Billing:</span>
+            <div class="pricing-toggle" role="group" aria-label="Billing period">
+                <button type="button" class="pricing-toggle-option" data-period="monthly">Monthly</button>
+                <button type="button" class="pricing-toggle-option is-active" data-period="annual">Annual</button>
+            </div>
+            <p class="pricing-toggle-hint" id="billing-hint">Billed annually — save $5/mo</p>
+        </div>
+        <div class="cards-container">
         <div class="card">
             <h1 class="card-title">Personal</h1>
             <p class="card-price">Free</p>
@@ -36,7 +45,8 @@
         </div>
         <div class="card">
             <h1 class="card-title">Pro</h1>
-            <p class="card-price">$20/mo.</p>
+            <p class="card-price" id="pro-price">$15/mo.</p>
+            <p class="card-price-note" id="pro-price-note">billed annually</p>
             <div class="card-content">
                 <p class="includes-text">Everything in Hobby, plus:</p>
                 <ul class="features-list">
@@ -60,6 +70,36 @@
             </div>
             <button class="download-button">Get Pro</button>
         </div>
+        </div>
     </div>
+    <script>
+        (function () {
+            var annualPrice = "$15/mo.";
+            var monthlyPrice = "$20/mo.";
+            var proPriceEl = document.getElementById("pro-price");
+            var proNoteEl = document.getElementById("pro-price-note");
+            var hintEl = document.getElementById("billing-hint");
+            var options = document.querySelectorAll(".pricing-toggle-option");
+
+            function setPricing(period) {
+                var isAnnual = period === "annual";
+                proPriceEl.textContent = isAnnual ? annualPrice : monthlyPrice;
+                proNoteEl.textContent = isAnnual ? "billed annually" : "billed monthly";
+                proNoteEl.style.display = "block";
+                hintEl.textContent = isAnnual ? "Billed annually — save $5/mo" : "Billed monthly";
+                options.forEach(function (btn) {
+                    btn.classList.toggle("is-active", btn.getAttribute("data-period") === period);
+                });
+            }
+
+            options.forEach(function (btn) {
+                btn.addEventListener("click", function () {
+                    setPricing(btn.getAttribute("data-period"));
+                });
+            });
+
+            setPricing("annual");
+        })();
+    </script>
 </body>
 </html>
